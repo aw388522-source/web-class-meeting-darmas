@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran - Class Meeting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-text">CLASS MEETING 2026</div>
+        <ul>
+            <li><a href="halaman2.html">KACA NGAREP</a></li>
+            <li><a href="halaman3.html">BABAGAN</a></li>
+            <li><a href="halaman4.html">LOMBA</a></li>
+            <li><a href="halaman5.html">JADWAL</a></li>
+            <li><a href="halaman6.html">DHAPTAR</a></li>
+        </ul>
+    </nav>
+
+    <div class="container-form">
+        <h2 class="judul-form">FORMULIR PENDHAPTARAN</h2>
+        
+        <!-- 1. TAMBAHKAN id="my-form" supaya terbaca oleh JavaScript -->
+        <form id="my-form" action="https://formspree.io/f/mreopqql" method="POST" class="form-input">
+            
+            <div class="input-group">
+                <label>ASMA JANGKEP</label>
+                <!-- 2. TAMBAHKAN name="..." (Wajib agar data masuk ke email) -->
+                <input type="text" name="Nama" placeholder="Lebokna Asma Jangkep" required>
+            </div>
+
+            <div class="input-group">
+                <label>KELAS</label>
+                <input type="text" name="Kelas" placeholder="Tuladha: X TKJ" required>
+            </div>
+
+            <div class="input-group">
+                <label>LOMBA</label>
+                <select name="Lomba" required>
+                    <option value="">-- Pilihen Lomba --</option>
+                    <option value="futsal">FUTSAL</option>
+                    <option value="voli">VOLI</option>
+                    <option value="bulu-tangkis">BULU TANGKIS</option>
+                    <option value="balap-karung">BALAP KARUNG</option>
+                    <option value="tarik-tambang">TARIK TAMBANG</option>
+                    <option value="makan-krupuk">NEDHA KRUPUK</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-kirim">KINTUN PENDHAPTARAN</button>
+            
+            <!-- 3. TAMBAHKAN elemen ini untuk tempat pesan sukses muncul -->
+            <p id="my-form-status" style="margin-top: 15px; font-weight: bold; text-align: center;"></p>
+        </form>
+    </div>
+
+    <script>
+        // JS ini mencari ID "my-form", tadi di kodemu ID ini belum ada di tag <form>
+        var form = document.getElementById("my-form");
+        
+        async function handleSubmit(event) {
+          event.preventDefault();
+          var status = document.getElementById("my-form-status");
+          var data = new FormData(event.target);
+          
+          status.innerHTML = "Sedang dikirim...";
+          status.style.color = "orange";
+
+          fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+          }).then(response => {
+            if (response.ok) {
+              status.innerHTML = "✅ Mantap! Pendaftaranmu sudah masuk.";
+              status.style.color = "#00c853";
+              form.reset(); 
+            } else {
+              status.innerHTML = "❌ Waduh, gagal kirim. Cek lagi ya!";
+              status.style.color = "red";
+            }
+          }).catch(error => {
+            status.innerHTML = "❌ Koneksimu bermasalah, lur.";
+            status.style.color = "red";
+          });
+        }
+        form.addEventListener("submit", handleSubmit)
+    </script> <!-- Tadi kurang tanda > di penutup script -->
+</body>
+</html>
